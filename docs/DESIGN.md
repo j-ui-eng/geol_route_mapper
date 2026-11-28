@@ -1,0 +1,57 @@
+# DESIGN: GeolRouteMapper
+
+## 1. 画面一覧
+プラグインは `GeolRouteMapperDockWidget`（右側ドック領域 `Qt.RightDockWidgetArea`）内の `QTabWidget` 3 タブで構成される。
+
+| 画面（タブ） | 目的 | 主な要素 | 遷移先 | 状態 |
+|---|---|---|---|---|
+| `1. ベースマップ生成` | 調査用ベースマップ 2 グループの作成 | 入力 DEM コンボ、主曲線/計曲線間隔、集水域閾値、陰影起伏チェック、Overpass 道路チェック、生成ボタン | なし（QGIS レイヤツリーへ追加） | 実装済み |
+| `2. 地層等高線・境界線試行` | 平面/曲面モデル作図・仮説比較・JSON 復元 | 入力 DEM、モデル名、地層等高線間隔、モード切替ラジオ、パラメータスタック、作図/JSON 読込ボタン、仮説ラジオ一覧 | なし（QGIS レイヤツリーへ追加） | 実装済み |
+| `3. アプリ出力` | モバイル地図アプリ向けベクタ・タイル出力 | 出力形式コンボ（GeoJSON / FlatGeobuf）、出力フォルダ、一括出力ボタン、MBTiles 範囲 DEM/ズーム/出力先、MBTiles 出力ボタン | なし（ファイル出力） | 実装済み |
+
+## 2. 画面遷移図
+```text
+プラグインメニュー / ツールバーアイコン
+  └──▶ GeolRouteMapperDockWidget
+         ├── Tab 1: 1. ベースマップ生成
+         ├── Tab 2: 2. 地層等高線・境界線試行
+         │      ├── 平面モデル (基準露頭 X0, Y0, Z0, 走向, 傾斜)
+         │      └── 曲面モデル (補間手法コンボ + 露頭テーブル 5列)
+         └── Tab 3: 3. アプリ出力
+```
+
+## 3. UI 方針
+- 実装方式: `ui/main_dock.py` で PyQt ウィジェットをプログラム構築する（`.ui` ファイル不使用）。
+- レイヤ選択: `QgsMapLayerComboBox` に `QgsMapLayerProxyModel.RasterLayer` フィルタを適用。
+- 長時間処理フィードバック: `QApplication.setOverrideCursor(Qt.WaitCursor)` を使用し、完了・エラー時は `iface.messageBar()` に通知を表示する。
+- 仮説表示の排他制御: `QButtonGroup`（`setExclusive(True)`）と `試行_*` グループの表示チェックを同期する。
+
+## 4. 出力・ファイル仕様
+### ベクタ一括出力 (`core/exporter.py`)
+- 対象: レイヤツリー上で可視（`node.isVisible()`）な全 `QgsVectorLayer`
+- 出力 CRS / エンコーディング: `EPSG:4326` / `UTF-8`
+- 対応ドライバ: `GeoJSON` (`.geojson`), `FlatGeobuf` (`.fgb`)
+- 自動付与属性:
+  - `stroke_color` (String, len=16): レンダラのシンボル色（取得不可時は `#333333`）
+  - `stroke_width` (Double): レンダラの線幅（取得不可時は `0.5`）
+  - `stratum_name` (String, len=128): UI のモデル名またはレイヤ名
+
+### 試行パラメータ JSON (`geol_trials/trial_NN.json`)
+- 文字コード・改行: UTF-8 / LF (`\n`)
+- 必須キー: `mode` (`"planar"` or `"curved"`), `model_name`, `contour_interval`, `params`
+
+## 5. 入力バリデーション
+- `strike_deg`: UI スピンボックス `0.0–360.0`、コア関数 `0.0 <= strike_deg <= 360.0`
+- `dip_deg`: UI スピンボックス `0.0–89.9`、コア関数 `0.0 <= dip_deg < 90.0`（90° 垂直層は `ValueError`）
+- 曲面モデル露頭テーブル (`_read_curved_rows`):
+  - 完全空行はスキップ
+  - `X, Y, Z` の一部のみ入力された行は 1-based 行番号付きで `ValueError`
+  - `dip_constrained` 選択時、または走向・傾斜の片方のみ入力された行は `ValueError`
+  - 行削除は最小 3 行を保持
+
+## 6. 未確定事項
+- Tab 2 への断面プロファイル可視化 UI 追加時のレイアウト・出力形式（プレビュー描画 vs CSV 出力）は未確定（`docs/MEMORY.md` 参照）。
+
+---
+- 最終更新日: 2026-11-28
+- 更新理由: `/project-docs` 整備のため新規作成
