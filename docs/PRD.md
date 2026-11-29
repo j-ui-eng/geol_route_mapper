@@ -18,12 +18,12 @@
   - 陰影起伏ラスタ生成（`gdal:hillshade`、不透明度 40%）
   - 沢・水系抽出（GRASS `r.fill.dir` → `r.watershed` → `r.to.vect`）
   - 道路取得（Overpass API タイムアウト 15 秒 + ローカル GeoJSON/GML ファイル選択フォールバック）
-  - `ベースマップ_等高線のみ` と `ベースマップ_沢・道入り` の 2 グループ登録
+  - `Basemap_Contours_Only` と `Basemap_Streams_Roads` の 2 グループ登録
 - **Tab 2: 地層等高線・境界線試行** (`core/structure_modeler.py`)
   - 平面モデル（単斜構造）：基準露頭 $(x_0, y_0, z_0)$ と RHR 走向 `0–360°`・傾斜 `0–90°`（水平・垂直ガード付き）
   - 曲面モデル（褶曲・複数露頭）：傾斜制約付き加重最小二乗補間（`dip_constrained`）および `scipy.interpolate.Rbf`（`thin_plate`, `multiquadric`, `cubic`, `linear`）
   - 地層等高線と地質境界線（$\Delta Z = Z_{\text{terrain}} - Z_{\text{stratum}} = 0$）抽出
-  - 仮説グループ `試行_NN_<モデル名>` 登録とラジオボタンによる排他的表示切替
+  - 仮説グループ `Trial_NN_<model name>` 登録とラジオボタンによる排他的表示切替
   - `geol_trials/trial_NN.json` への自動保存と JSON からの再読込・再描画
 - **Tab 3: アプリ出力** (`core/exporter.py`)
   - 表示中ベクタレイヤの `EPSG:4326` UTF-8 **GeoJSON** / **FlatGeobuf** 一括出力（`stroke_color`, `stroke_width`, `stratum_name` 属性付与）
@@ -42,7 +42,7 @@
 - As a 地質調査者, I want DEM から等高線・陰影起伏・沢・道路を一括生成したい, so that 踏査用ベースマップを素早く準備できる。
 - 受け入れ基準:
   - WHEN 地理座標系（度単位）の DEM を入力してベースマップ生成を実行する THEN システムは `gdal:warpreproject` で最寄りの WGS 84 UTM 投影座標系へ自動再投影してから処理を行う
-  - WHEN ベースマップ生成が完了する THEN レイヤツリーに `ベースマップ_等高線のみ` と `ベースマップ_沢・道入り` の 2 グループが登録される
+  - WHEN ベースマップ生成が完了する THEN レイヤツリーに `Basemap_Contours_Only` と `Basemap_Streams_Roads` の 2 グループが登録される
   - WHEN Overpass API がタイムアウト（15 秒）または失敗する THEN ユーザーへ警告を表示し、ローカル道路ファイル（GeoJSON/GML/GPKG）選択フォールバックを呼び出す
 - 検証方法:
   - 手動確認: QGIS Desktop 実機で実 DEM を用いて 2 グループとオフラインフォールバックを確認（未実施・`TASKS.md` 管理）
@@ -51,7 +51,7 @@
 ### US-002: 地質構造モデリング・仮説比較・JSON 再再現
 - As a 地質調査者, I want 平面・曲面モデルで地層等高線と地質境界線（$\Delta Z = 0$）を作図し比較したい, so that 複数の構造仮説を地形と照合できる。
 - 受け入れ基準:
-  - WHEN 有効な DEM と RHR 走向（`0–360°`）・傾斜（`0–90°` 未満）を指定して実行する THEN `試行_NN_<モデル名>` グループが追加され、他の `試行_*` グループが非表示になり、パラメータが `geol_trials/trial_NN.json` に保存される
+  - WHEN 有効な DEM と RHR 走向（`0–360°`）・傾斜（`0–90°` 未満）を指定して実行する THEN `Trial_NN_<model name>` グループが追加され、他の `Trial_*` グループが非表示になり、パラメータが `geol_trials/trial_NN.json` に保存される
   - WHEN 傾斜角に `90°` 以上または範囲外の走向を指定する THEN `strike_dip_to_normal()` が `ValueError` を送出して特異点を拒否する
   - WHEN 保存済み `trial_NN.json` を読み込んで再描画する THEN UI パラメータが復元され同一モデルの境界線が再生成される
 - 検証方法:

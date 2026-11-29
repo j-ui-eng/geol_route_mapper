@@ -40,7 +40,7 @@ geol_route_mapper/
 
 ## 4. データフロー
 - **ベースマップ生成**: DEM → `ensure_projected_dem()` (必要時 `gdal:warpreproject`) → `generate_contours()` (`gdal:contour`) / `extract_streams()` (`r.fill.dir` → `r.watershed` → `r.to.vect`) / `generate_hillshade()` (`gdal:hillshade`) / `fetch_osm_roads()` (Overpass API またはローカルファイル) → `create_basemap_groups()` で 2 グループへ登録。
-- **構造モデリング**: DEM + 露頭パラメータ → 平面 (`create_planar_stratum_raster`) または曲面 (`create_dip_constrained_stratum_raster` / `create_curved_stratum_raster`) により $Z_{\text{stratum}}$ GeoTIFF 生成 → `compute_delta_z_raster()` ($\Delta Z = Z_{\text{terrain}} - Z_{\text{stratum}}$) → `extract_stratum_contours_and_boundary()` (`gdal:contour` + `-fl 0`) → `register_hypothesis_group()` (`試行_NN_<モデル名>`) → `save_trial_json()` (`geol_trials/trial_NN.json`)。
+- **構造モデリング**: DEM + 露頭パラメータ → 平面 (`create_planar_stratum_raster`) または曲面 (`create_dip_constrained_stratum_raster` / `create_curved_stratum_raster`) により $Z_{\text{stratum}}$ GeoTIFF 生成 → `compute_delta_z_raster()` ($\Delta Z = Z_{\text{terrain}} - Z_{\text{stratum}}$) → `extract_stratum_contours_and_boundary()` (`gdal:contour` + `-fl 0`) → `register_hypothesis_group()` (`Trial_NN_<model name>`) → `save_trial_json()` (`geol_trials/trial_NN.json`)。
 - **アプリ出力**: レイヤツリーから可視レイヤを走査 → ベクタは `_clone_with_style_attributes()` でメモリ複製し `QgsVectorFileWriter.writeAsVectorFormatV3()` で `EPSG:4326` 出力 / MBTiles は `native:tilesxyzmbtiles`（または `qgis:tilesxyzmbtiles`）を実行。
 
 ## 5. データモデル
@@ -57,7 +57,7 @@ geol_route_mapper/
 | Overpass API (`https://overpass-api.de/api/interpreter`) | DEM 範囲内の OSM `way["highway"]` 取得 | なし | `timeout=15` 秒または通信エラー時に `notify_user()` で警告し、`fallback_file_picker`（ローカル GeoJSON/GML/GPKG）へ切替 | 公開エンドポイントのため過大な範囲での連続実行を避ける |
 
 ## 7. 状態管理
-- 仮説グループ一覧は `QgsProject.instance().layerTreeRoot()` の `addedChildren` / `removedChildren` シグナルに連動し、`sync_hypothesis_groups()` が `試行_*` グループを動的スキャンしてラジオボタンを再構築する。
+- 仮説グループ一覧は `QgsProject.instance().layerTreeRoot()` の `addedChildren` / `removedChildren` シグナルに連動し、`sync_hypothesis_groups()` が `Trial_*` グループを動的スキャンしてラジオボタンを再構築する。
 - 中間生成ファイル（UTM 再投影 DEM、沢・道路ベクタ、$\Delta Z$ ラスタ、境界 GPKG）は `tempfile.mkdtemp()` 配下に出力される（`output_dir` 未指定時）。
 - 試行パラメータはプラグイン親ディレクトリの `geol_trials/trial_NN.json` に永続化される。
 

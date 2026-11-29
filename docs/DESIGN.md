@@ -24,7 +24,7 @@
 - 実装方式: `ui/main_dock.py` で PyQt ウィジェットをプログラム構築する（`.ui` ファイル不使用）。
 - レイヤ選択: `QgsMapLayerComboBox` に `QgsMapLayerProxyModel.RasterLayer` フィルタを適用。
 - 長時間処理フィードバック: `QApplication.setOverrideCursor(Qt.WaitCursor)` を使用し、完了・エラー時は `iface.messageBar()` に通知を表示する。
-- 仮説表示の排他制御: `QButtonGroup`（`setExclusive(True)`）と `試行_*` グループの表示チェックを同期する。
+- 仮説表示の排他制御: `QButtonGroup`（`setExclusive(True)`）と `Trial_*` グループの表示チェックを同期する。
 
 ## 4. 出力・ファイル仕様
 ### ベクタ一括出力 (`core/exporter.py`)
