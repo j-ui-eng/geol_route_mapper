@@ -128,3 +128,21 @@
 ---
 - 最終更新日: 2026-11-30
 - 更新理由: T-020 実機確認の結果反映、T-023〜T-030 の実装、Linear（ASA-96〜106）へのリンク追加
+
+## T-031 以降（2026-12-04 登録。状態と受け入れ基準は Linear で管理）
+- T-031: asset 機能の移植（実装・単体テスト済み、実機確認とコミットは未了） [ASA-121](https://linear.app/asahivault/issue/ASA-121/t-031-port-asset-features-into-structure-modeling)
+- T-032: 松本テストデータでの手動 GUI 確認 [ASA-122](https://linear.app/asahivault/issue/ASA-122/t-032-manual-gui-test-of-modeling-features-with-matsumoto-data)
+- T-033: 再起動後に試行 JSON とグループを上書きする不具合 [ASA-123](https://linear.app/asahivault/issue/ASA-123/t-033-stop-overwriting-trial-json-and-groups-after-restart)
+- T-034: 作図結果の永続保存 [ASA-124](https://linear.app/asahivault/issue/ASA-124/t-034-persist-modeling-outputs-instead-of-temp-and-memory-layers)
+- T-035: 緯度経度での露頭入力 [ASA-125](https://linear.app/asahivault/issue/ASA-125/t-035-enter-outcrop-positions-as-latitudelongitude)
+- T-036: 地図クリック入力と DEM からの標高取得 [ASA-126](https://linear.app/asahivault/issue/ASA-126/t-036-pick-outcrops-on-the-map-and-sample-elevation-from-the-dem)
+- T-037: モデルのプルダウン、モデル別グループ、試行の整理 [ASA-127](https://linear.app/asahivault/issue/ASA-127/t-037-model-dropdown-per-model-trial-groups-and-cleanup)
+- T-038: 誤解を招く出力の防止 [ASA-128](https://linear.app/asahivault/issue/ASA-128/t-038-prevent-misleading-results-names-sticky-settings-extrapolation)
+- T-039: 露頭の入力・取込の使い勝手 [ASA-129](https://linear.app/asahivault/issue/ASA-129/t-039-improve-outcrop-input-and-import-usability)
+- T-040: 地層モデルのパネル構成 [ASA-130](https://linear.app/asahivault/issue/ASA-130/t-040-reorganize-the-structure-modeling-panel)
+- T-041: バックグラウンド実行と操作中の反応 [ASA-131](https://linear.app/asahivault/issue/ASA-131/t-041-run-modeling-in-the-background-with-progress-and-feedback)
+- T-042: 仮説の比較 [ASA-132](https://linear.app/asahivault/issue/ASA-132/t-042-better-hypothesis-comparison)
+- T-043: 断面ツール [ASA-133](https://linear.app/asahivault/issue/ASA-133/t-043-improve-the-cross-section-tool)
+- T-044: 出力・走向傾斜記号・偏角・ガイド [ASA-134](https://linear.app/asahivault/issue/ASA-134/t-044-export-options-attitude-symbols-declination-and-guide)
+- T-045: 点群からの平面推定とステレオネット（候補） [ASA-135](https://linear.app/asahivault/issue/ASA-135/t-045-best-fit-plane-from-points-and-stereonet-candidate)
+- T-046: ドラッグ・数値で指定した範囲だけを処理 [ASA-136](https://linear.app/asahivault/issue/ASA-136/t-046-limit-generation-to-a-dragged-or-typed-extent)

@@ -71,3 +71,13 @@ geol_route_mapper/
 ---
 - 最終更新日: 2026-11-28
 - 更新理由: `/project-docs audit` により `reinstall.ps1` の ZIP 除外対象（`docs/` 未除外）の記述を実態に合わせて修正
+
+## 追加モジュール（2026-12-04）
+| モジュール | 責務 |
+|---|---|
+| `core/attitude.py` | 走向・傾斜の表記変換 |
+| `core/interpolation.py` | NumPy の曲面モデル（2 点間、勾配条件付き RBF、線の平行移動）と制御点の検証 |
+| `core/outcrop_import.py` | 点地物からの露頭読込 |
+| `ui/map_tools.py` | 矩形指定ツール |
+
+`trial_NN.json` の追加キー（省略可）: `crs`, `extent`, `elev_min`, `elev_max`, `intersections`, `params.alpha`, `params.rbf_sigma`, `params.regularization`, `params.line_xy`。
