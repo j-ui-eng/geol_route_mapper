@@ -149,3 +149,5 @@
 - T-047: 試行 JSON とベースマップ結果をプロジェクトのフォルダに保存 [ASA-137](https://linear.app/asahivault/issue/ASA-137)
 - T-048: 入力した露頭を地図に表示 [ASA-138](https://linear.app/asahivault/issue/ASA-138)
 - T-049: DEM の選択を 1 か所にして取り違えを防ぐ [ASA-139](https://linear.app/asahivault/issue/ASA-139)
+- T-050: 実機確認のレビュー記録 [ASA-140](https://linear.app/asahivault/issue/ASA-140)
+- T-051: ベースマップの線の色 [ASA-141](https://linear.app/asahivault/issue/ASA-141)
