@@ -170,3 +170,5 @@
 - T-070: 日本では地理院の道路を優先 [ASA-166](https://linear.app/asahivault/issue/ASA-166)
 - T-071: 10 点サンプルデータの追加（内容の確認待ち） [ASA-167](https://linear.app/asahivault/issue/ASA-167)
 - T-072: DEM の概算統計の範囲外で等高線が欠ける不具合 [ASA-169](https://linear.app/asahivault/issue/ASA-169)
+- T-073: 沢の抽出をオフにする設定 [ASA-170](https://linear.app/asahivault/issue/ASA-170)
+- T-074: 位置と標高だけの手法の修正と、手法の説明 [ASA-171](https://linear.app/asahivault/issue/ASA-171)
