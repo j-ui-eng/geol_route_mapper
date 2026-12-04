@@ -151,3 +151,4 @@
 - T-049: DEM の選択を 1 か所にして取り違えを防ぐ [ASA-139](https://linear.app/asahivault/issue/ASA-139)
 - T-050: 実機確認のレビュー記録 [ASA-140](https://linear.app/asahivault/issue/ASA-140)
 - T-051: ベースマップの線の色 [ASA-141](https://linear.app/asahivault/issue/ASA-141)
+- T-052: 磁気偏角と子午線収差角の補正 [ASA-142](https://linear.app/asahivault/issue/ASA-142)
