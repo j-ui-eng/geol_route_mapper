@@ -165,3 +165,7 @@
 - T-063: 蓄積する出力ファイルの整理 [ASA-153](https://linear.app/asahivault/issue/ASA-153)
 - T-064: 道路データの出典表示 [ASA-154](https://linear.app/asahivault/issue/ASA-154)
 - T-065: 露頭表のプルダウン入力 [ASA-155](https://linear.app/asahivault/issue/ASA-155)
+- T-068: 調査範囲ライブラリ [ASA-164](https://linear.app/asahivault/issue/ASA-164)
+- T-069: ベースマップの高速化 [ASA-165](https://linear.app/asahivault/issue/ASA-165)
+- T-070: 日本では地理院の道路を優先 [ASA-166](https://linear.app/asahivault/issue/ASA-166)
+- T-071: 10 点サンプルデータの追加（内容の確認待ち） [ASA-167](https://linear.app/asahivault/issue/ASA-167)
