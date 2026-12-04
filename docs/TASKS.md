@@ -157,3 +157,5 @@
 - T-055: ベースマップと同じ計算範囲 [ASA-145](https://linear.app/asahivault/issue/ASA-145)
 - T-056: ベースマップを 1 グループに整理 [ASA-146](https://linear.app/asahivault/issue/ASA-146)
 - T-057: 平面モデルの点レイヤ読込 [ASA-147](https://linear.app/asahivault/issue/ASA-147)
+- T-058: 道路取得の地理院フォールバック [ASA-148](https://linear.app/asahivault/issue/ASA-148)
+- T-059: 陰影起伏の初期値と点の読込 [ASA-149](https://linear.app/asahivault/issue/ASA-149)
