@@ -146,3 +146,6 @@
 - T-044: 出力・走向傾斜記号・偏角・ガイド [ASA-134](https://linear.app/asahivault/issue/ASA-134/t-044-export-options-attitude-symbols-declination-and-guide)
 - T-045: 点群からの平面推定とステレオネット（候補） [ASA-135](https://linear.app/asahivault/issue/ASA-135/t-045-best-fit-plane-from-points-and-stereonet-candidate)
 - T-046: ドラッグ・数値で指定した範囲だけを処理 [ASA-136](https://linear.app/asahivault/issue/ASA-136/t-046-limit-generation-to-a-dragged-or-typed-extent)
+- T-047: 試行 JSON とベースマップ結果をプロジェクトのフォルダに保存 [ASA-137](https://linear.app/asahivault/issue/ASA-137)
+- T-048: 入力した露頭を地図に表示 [ASA-138](https://linear.app/asahivault/issue/ASA-138)
+- T-049: DEM の選択を 1 か所にして取り違えを防ぐ [ASA-139](https://linear.app/asahivault/issue/ASA-139)
