@@ -165,6 +165,8 @@
 - T-063: 蓄積する出力ファイルの整理 [ASA-153](https://linear.app/asahivault/issue/ASA-153)
 - T-064: 道路データの出典表示 [ASA-154](https://linear.app/asahivault/issue/ASA-154)
 - T-065: 露頭表のプルダウン入力 [ASA-155](https://linear.app/asahivault/issue/ASA-155)
+- T-066: GeoTrail の構造データの取り込み [ASA-157](https://linear.app/asahivault/issue/ASA-157/t-066-import-geotrail-structure-data)
+- T-067: 受け渡し仕様の版の確認 [ASA-159](https://linear.app/asahivault/issue/ASA-159/t-067-check-exchange-schema-version)
 - T-068: 調査範囲ライブラリ [ASA-164](https://linear.app/asahivault/issue/ASA-164)
 - T-069: ベースマップの高速化 [ASA-165](https://linear.app/asahivault/issue/ASA-165)
 - T-070: 日本では地理院の道路を優先 [ASA-166](https://linear.app/asahivault/issue/ASA-166)
@@ -186,3 +188,4 @@
 - T-086: 同じ名前のレイヤの出力が上書きされる [ASA-216](https://linear.app/asahivault/issue/ASA-216)
 - T-087: 整数でない等高線間隔の不具合 [ASA-217](https://linear.app/asahivault/issue/ASA-217)
 - T-088: 境界線が 0 本でも知らせない [ASA-218](https://linear.app/asahivault/issue/ASA-218)
+- T-089: 地層面生成の NaN/NoData マスク統一と露頭表の非有限値拒否 [ASA-219](https://linear.app/asahivault/issue/ASA-219)
