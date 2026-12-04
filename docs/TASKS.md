@@ -160,3 +160,8 @@
 - T-058: 道路取得の地理院フォールバック [ASA-148](https://linear.app/asahivault/issue/ASA-148)
 - T-059: 陰影起伏の初期値と点の読込 [ASA-149](https://linear.app/asahivault/issue/ASA-149)
 - T-060: Busk の円弧法を手法に追加 [ASA-150](https://linear.app/asahivault/issue/ASA-150)
+- T-061: 複数の α の境界線を重ねる [ASA-151](https://linear.app/asahivault/issue/ASA-151)
+- T-062: GemPy 向けの書き出し [ASA-152](https://linear.app/asahivault/issue/ASA-152)
+- T-063: 蓄積する出力ファイルの整理 [ASA-153](https://linear.app/asahivault/issue/ASA-153)
+- T-064: 道路データの出典表示 [ASA-154](https://linear.app/asahivault/issue/ASA-154)
+- T-065: 露頭表のプルダウン入力 [ASA-155](https://linear.app/asahivault/issue/ASA-155)
