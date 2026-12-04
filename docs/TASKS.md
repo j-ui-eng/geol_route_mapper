@@ -152,3 +152,8 @@
 - T-050: 実機確認のレビュー記録 [ASA-140](https://linear.app/asahivault/issue/ASA-140)
 - T-051: ベースマップの線の色 [ASA-141](https://linear.app/asahivault/issue/ASA-141)
 - T-052: 磁気偏角と子午線収差角の補正 [ASA-142](https://linear.app/asahivault/issue/ASA-142)
+- T-053: 沢・道路の配色と不透明度 [ASA-143](https://linear.app/asahivault/issue/ASA-143)
+- T-054: 走向・傾斜のプルダウン入力 [ASA-144](https://linear.app/asahivault/issue/ASA-144)
+- T-055: ベースマップと同じ計算範囲 [ASA-145](https://linear.app/asahivault/issue/ASA-145)
+- T-056: ベースマップを 1 グループに整理 [ASA-146](https://linear.app/asahivault/issue/ASA-146)
+- T-057: 平面モデルの点レイヤ読込 [ASA-147](https://linear.app/asahivault/issue/ASA-147)

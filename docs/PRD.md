@@ -3,7 +3,7 @@
 ## 1. 概要
 - 一言で何を作るか: 地質踏査向けのベースマップ自動生成、地層等高線・地質境界線（$\Delta Z = 0$）モデリング、複数仮説の排他的比較、およびスマホ地図アプリ向けオフライン出力を一体化した QGIS 3.28+ プラグイン。
 - 解決する課題: 地質踏査の準備（等高線・陰影起伏・沢・道路の整理）、単斜・褶曲構造の境界線予測（V字谷の法則を含む地形との交線抽出）、複数構造仮説の比較、現地用オフライン地図（GeoJSON / FlatGeobuf / MBTiles）の出力を一貫して行う作業の自動化。
-- 期待される成果: DEM レイヤの入力から、調査用ベースマップ 2 グループの生成、平面/曲面構造モデルの作図と `trial_NN.json` による再現、および `EPSG:4326` ベクタ / MBTiles 出力までを単一ドック UI で完結できる。
+- 期待される成果: DEM レイヤの入力から、調査用ベースマップの生成、平面/曲面構造モデルの作図と `trial_NN.json` による再現、および `EPSG:4326` ベクタ / MBTiles 出力までを単一ドック UI で完結できる。
 
 ## 2. 対象ユーザー
 | ユーザー | 目的 | 主な操作 | 成功の定義 |
@@ -18,7 +18,7 @@
   - 陰影起伏ラスタ生成（`gdal:hillshade`、不透明度 40%）
   - 沢・水系抽出（GRASS `r.fill.dir` → `r.watershed` → `r.to.vect`）
   - 道路取得（Overpass API タイムアウト 15 秒 + ローカル GeoJSON/GML ファイル選択フォールバック）
-  - `Basemap_Contours_Only` と `Basemap_Streams_Roads` の 2 グループ登録
+  - `Basemap` グループ登録（道路、沢、等高線、陰影起伏）
 - **Tab 2: 地層等高線・境界線試行** (`core/structure_modeler.py`)
   - 平面モデル（単斜構造）：基準露頭 $(x_0, y_0, z_0)$ と RHR 走向 `0–360°`・傾斜 `0–90°`（水平・垂直ガード付き）
   - 曲面モデル（褶曲・複数露頭）：傾斜制約付き加重最小二乗補間（`dip_constrained`）および `scipy.interpolate.Rbf`（`thin_plate`, `multiquadric`, `cubic`, `linear`）
@@ -42,10 +42,10 @@
 - As a 地質調査者, I want DEM から等高線・陰影起伏・沢・道路を一括生成したい, so that 踏査用ベースマップを素早く準備できる。
 - 受け入れ基準:
   - WHEN 地理座標系（度単位）の DEM を入力してベースマップ生成を実行する THEN システムは `gdal:warpreproject` で最寄りの WGS 84 UTM 投影座標系へ自動再投影してから処理を行う
-  - WHEN ベースマップ生成が完了する THEN レイヤツリーに `Basemap_Contours_Only` と `Basemap_Streams_Roads` の 2 グループが登録される
+  - WHEN ベースマップ生成が完了する THEN レイヤツリーに `Basemap` グループが 1 つ登録される
   - WHEN Overpass API がタイムアウト（15 秒）または失敗する THEN ユーザーへ警告を表示し、ローカル道路ファイル（GeoJSON/GML/GPKG）選択フォールバックを呼び出す
 - 検証方法:
-  - 手動確認: QGIS Desktop 実機で実 DEM を用いて 2 グループとオフラインフォールバックを確認（未実施・`TASKS.md` 管理）
+  - 手動確認: QGIS Desktop 実機で実 DEM を用いて `Basemap` グループとオフラインフォールバックを確認（未実施・`TASKS.md` 管理）
   - 自動テスト: `tests/test_structure_modeler.py` の `test_consecutive_geographic_dem_reprojection_no_lock` で連続 UTM 再投影を検証
 
 ### US-002: 地質構造モデリング・仮説比較・JSON 再再現
