@@ -189,3 +189,4 @@
 - T-087: 整数でない等高線間隔の不具合 [ASA-217](https://linear.app/asahivault/issue/ASA-217)
 - T-088: 境界線が 0 本でも知らせない [ASA-218](https://linear.app/asahivault/issue/ASA-218)
 - T-089: 地層面生成の NaN/NoData マスク統一と露頭表の非有限値拒否 [ASA-219](https://linear.app/asahivault/issue/ASA-219)
+- T-090: 地質調査のワークフローを README に追記 [ASA-220](https://linear.app/asahivault/issue/ASA-220)
