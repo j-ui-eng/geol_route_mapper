@@ -159,3 +159,4 @@
 - T-057: 平面モデルの点レイヤ読込 [ASA-147](https://linear.app/asahivault/issue/ASA-147)
 - T-058: 道路取得の地理院フォールバック [ASA-148](https://linear.app/asahivault/issue/ASA-148)
 - T-059: 陰影起伏の初期値と点の読込 [ASA-149](https://linear.app/asahivault/issue/ASA-149)
+- T-060: Busk の円弧法を手法に追加 [ASA-150](https://linear.app/asahivault/issue/ASA-150)
