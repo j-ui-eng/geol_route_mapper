@@ -81,3 +81,8 @@ geol_route_mapper/
 | `ui/map_tools.py` | 矩形指定ツール |
 
 `trial_NN.json` の追加キー（省略可）: `crs`, `extent`, `elev_min`, `elev_max`, `intersections`, `params.alpha`, `params.rbf_sigma`, `params.regularization`, `params.line_xy`。
+
+## v2.0 拡張（2026-12-05）
+- **試行 JSON v2（`geol_trials/trial_NN.json`）**: `schema_version: 2` として `trial_id`, `magnetic_declination_deg`, `dip_only_weight`（既定 `0.5`）, `outcrops[]`（`role`: `"boundary"` / `"dip_only"`, `unit_label`, `raw_lithology`）を保存し、v1 JSON 読込時は欠損キーにデフォルト値を補完する（後方互換）。
+- **位置・勾配分離モデリング（`core/interpolation.py`, `core/structure_modeler.py`）**: 位置拘束集合 $P$（`boundary`）と勾配拘束集合 $G$（$P$ の姿勢＋`dip_only` 露頭、重み `dip_only_weight`・最大距離 `dip_only_max_distance`）を分離し、`planar`（重み付き平均法線オプション）・`dip_constrained`（2 段階 IDW）・`hermite_rbf` で共通の垂直層ガードを維持する。
+- **岩相スタック永続化（予定）**: Tab 3-A の優先度スタックを `<project>_geol/lithology_stack.json` と同期する。
