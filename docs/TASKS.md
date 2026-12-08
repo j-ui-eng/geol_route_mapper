@@ -198,3 +198,4 @@
 - T-096: Tab 3-A 優先度スタックと岩相分布図下書き生成 [ASA-226](https://linear.app/asahivault/issue/ASA-226/t-096-tab-3-a-priority-stack-and-lithology-draft-generator)
 - T-097: 岩相属性エクスポートと未保存プロジェクトフッターバー [ASA-227](https://linear.app/asahivault/issue/ASA-227/t-097-export-lithology-attributes-and-show-unsaved-project-footer-bar)
 - T-098: `docs/` SSOT ベースラインと v2.0 仕様書の整合 [ASA-228](https://linear.app/asahivault/issue/ASA-228/t-098-sync-docs-ssot-baseline-with-v20-specification)
+- T-099: 等高線の色プリセット [ASA-246](https://linear.app/asahivault/issue/ASA-246)
